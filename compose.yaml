@@ -1,0 +1,38 @@
+# Chạy trên máy cá nhân:       docker compose up -d --build
+# Chạy trên server có domain:  docker compose --profile domain up -d --build
+name: quanlytaikhoan
+
+services:
+  # App và database. Mở ở http://localhost:8080
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_DATABASE: /vault/database.sqlite
+      LOG_CHANNEL: stderr
+      # Cổng bên dưới chỉ mở cho chính máy này, từ ngoài chỉ vào được qua proxy HTTPS.
+      TRUSTED_PROXIES: "*"
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    volumes:
+      - vault:/vault
+
+  # Chỉ chạy khi có `--profile domain`: nhận domain và tự xin chứng chỉ HTTPS.
+  https:
+    image: caddy:2-alpine
+    profiles: [domain]
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAIN:-localhost} --to app:8080
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy:/data
+
+volumes:
+  vault: # database, đừng xóa
+  caddy: # chứng chỉ HTTPS
