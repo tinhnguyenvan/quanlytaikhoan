@@ -14,6 +14,14 @@ Mọi công ty, IP và mật khẩu trong các ảnh ở đây đều là dữ l
 - Đưa app lên internet để dùng trên điện thoại: xem [Đưa lên domain](#đưa-lên-domain).
 - Gặp lỗi: xem [Khi gặp trục trặc](#khi-gặp-trục-trặc).
 
+## App hoạt động thế nào
+
+Chủ tài khoản nhập mọi thứ một lần, rồi share từng tài khoản cho đúng Gmail cần dùng. Đi theo số từ 1 đến 9:
+
+![Sơ đồ: chủ tài khoản đăng nhập, thêm công ty và tài khoản, copy, share, thu hồi. Người được share đăng nhập đúng Gmail, xem và copy, mất quyền khi bị thu hồi](docs/images/00-flow.png)
+
+Cách làm từng bước có ảnh ở phần [Dùng app hằng ngày](#dùng-app-hằng-ngày).
+
 ---
 
 ## Cài đặt trên máy của bạn
